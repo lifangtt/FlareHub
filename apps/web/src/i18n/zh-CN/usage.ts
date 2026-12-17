@@ -1,0 +1,31 @@
+/** 免费使用量页面。键与 ../en/usage.ts 一致。 */
+import type { enUsage } from '../en/usage';
+
+export const zhCNUsage = {
+  nav_usage: "免费使用量",
+  usg_pageDescription: "账户对 Workers、Pages、D1、KV 与 R2 免费额度的使用情况。仅在点击刷新时从 Cloudflare 读取。按天的额度在 UTC 00:00 重置，按月的额度在每月 1 日重置。",
+  usg_nearLimit: "接近免费额度上限",
+  usg_nearLimitHint: "至少有一项额度的使用率超过 {{pct}}%。",
+  usg_unavailable: "无法获取",
+  usg_inventory: "资源清单",
+  usg_inventoryHint: "账户下各产品的全部资源。",
+  usg_none: "无",
+  usg_period_day: "今日",
+  usg_period_month: "本月",
+  usg_period_total: "总计",
+  usg_metric_workers_scripts: "脚本数",
+  usg_metric_workers_requests: "请求数",
+  usg_metric_pages_projects: "项目数",
+  usg_metric_pages_builds: "构建次数",
+  usg_metric_d1_databases: "数据库数",
+  usg_metric_d1_storage: "存储",
+  usg_metric_d1_rowsRead: "读取行数",
+  usg_metric_d1_rowsWritten: "写入行数",
+  usg_metric_kv_reads: "读取",
+  usg_metric_kv_writes: "写入",
+  usg_metric_kv_deletes: "删除",
+  usg_metric_kv_lists: "列出",
+  usg_metric_r2_storage: "存储",
+  usg_metric_r2_classA: "A 类操作",
+  usg_metric_r2_classB: "B 类操作",
+} satisfies Record<keyof typeof enUsage, string>;

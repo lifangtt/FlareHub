@@ -35,11 +35,9 @@ import { turnstileRoutes } from './routes/turnstile';
 import { registrarRoutes } from './routes/registrar';
 import { alertRoutes } from './routes/alerts';
 import { billingRoutes, zonePlanRoutes } from './routes/billing';
+import { usageRoutes } from './routes/usage';
 import { cfAuditRoutes } from './routes/cf-audit';
 import { memberRoutes } from './routes/members';
-import { apiTokenRoutes } from './routes/api-tokens';
-import { queueRoutes } from './routes/queues';
-import { emailSendingAccountRoutes, zoneEmailSendingRoutes } from './routes/email-sending';
 import { zoneExtrasRoutes } from './routes/zone-extras';
 import { blueprintRoutes, bulkJobRoutes, zoneTweakRoutes, zoneSettingRoutes } from './routes/tweaks';
 import { liveEventRoutes } from './routes/live-events';
@@ -215,7 +213,6 @@ export function createApp(opts: { webDistDir?: string } = {}) {
     // V2 Developer Platform & Network (zone scoped)
     .route('/api/zones/:zoneId/workers', zoneWorkerRoutes)
     .route('/api/zones/:zoneId/email-routing', zoneEmailRoutingRoutes)
-    .route('/api/zones/:zoneId/email-sending', zoneEmailSendingRoutes)
     // V2 Developer Platform & Network (account scoped)
     .route('/api/accounts/:accountId', computeAccountRoutes)
     .route('/api/accounts/:accountId', storageAccountRoutes)
@@ -232,10 +229,8 @@ export function createApp(opts: { webDistDir?: string } = {}) {
     .route('/api/accounts/:accountId/billing', billingRoutes)
     .route('/api/accounts/:accountId/audit-logs', cfAuditRoutes)
     .route('/api/accounts/:accountId/members', memberRoutes)
-    .route('/api/accounts/:accountId/api-tokens', apiTokenRoutes)
-    .route('/api/accounts/:accountId/queues', queueRoutes)
-    .route('/api/accounts/:accountId/email-sending', emailSendingAccountRoutes)
     // Cross-account tools, M4 blueprints, M5 OpenAPI engine, M7 snapshots
+    .route('/api/usage', usageRoutes)
     .route('/api/dns', dnsRoutes)
     .route('/api/blueprints', blueprintRoutes)
     .route('/api/bulk-jobs', bulkJobRoutes)

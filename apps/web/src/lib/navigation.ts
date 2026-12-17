@@ -1,8 +1,8 @@
 import {
   ArchiveIcon, ArrowsSplitIcon, BellIcon, ChartLineUpIcon, BracketsCurlyIcon, BrowsersIcon, ChartLineIcon, ClockCounterClockwiseIcon, DatabaseIcon,
-  EnvelopeSimpleIcon, FileCodeIcon, FingerprintIcon, GearSixIcon, GlobeHemisphereWestIcon, GlobeSimpleIcon, HardDrivesIcon, IdentificationBadgeIcon, KeyIcon,
+  EnvelopeSimpleIcon, FileCodeIcon, FingerprintIcon, GaugeIcon, GearSixIcon, GlobeHemisphereWestIcon, GlobeSimpleIcon, HardDrivesIcon, KeyIcon,
   IdentificationCardIcon, ListChecksIcon, ListMagnifyingGlassIcon, LockKeyIcon, PathIcon, PlugIcon, PulseIcon, PuzzlePieceIcon, QueueIcon, ReceiptIcon, ScrollIcon, ShieldCheckeredIcon, ShieldCheckIcon, ShieldStarIcon, SirenIcon, SlidersHorizontalIcon,
-  StackIcon, TerminalWindowIcon, TrayIcon, UserListIcon, UsersThreeIcon, type Icon,
+  StackIcon, TerminalWindowIcon, UserListIcon, UsersThreeIcon, type Icon,
 } from '@phosphor-icons/react';
 import type { Capability } from '@flarehub/shared';
 import { formatSort, parseSort } from './table-sort';
@@ -42,7 +42,6 @@ export const NAV_ICONS = {
   kv: HardDrivesIcon,
   d1: DatabaseIcon,
   r2: ArchiveIcon,
-  queues: TrayIcon,
   tunnels: PathIcon,
   emailRouting: EnvelopeSimpleIcon,
   lists: ListChecksIcon,
@@ -55,11 +54,11 @@ export const NAV_ICONS = {
   notifications: BellIcon,
   alerts: SirenIcon,
   credentials: KeyIcon,
-  apiTokens: IdentificationBadgeIcon,
   rbac: UsersThreeIcon,
   members: UserListIcon,
   audit: ScrollIcon,
   billing: ReceiptIcon,
+  usage: GaugeIcon,
   security: FingerprintIcon,
 } satisfies Record<string, Icon>;
 
@@ -90,7 +89,7 @@ export const NAV_GROUPS: NavGroup[] = [
   { id: 'automation', label: 'navg_automation', items: [item('blueprints', '/blueprints'), item('driftDetection', '/drift'), item('jobs', '/jobs')] },
   {
     id: 'developer', label: 'navg_developer', items: [
-      item('workers', '/workers'), item('pages', '/pages'), item('kv', '/kv'), item('d1', '/d1'), item('r2', '/r2'), item('queues', '/queues'),
+      item('workers', '/workers'), item('pages', '/pages'), item('kv', '/kv'), item('d1', '/d1'), item('r2', '/r2'),
     ],
   },
   { id: 'network', label: 'navg_network', items: [item('tunnels', '/tunnels'), item('emailRouting', '/email-routing')] },
@@ -104,11 +103,11 @@ export const NAV_GROUPS: NavGroup[] = [
   {
     id: 'admin', label: 'navg_admin', items: [
       item('credentials', '/credentials', { capability: 'credential:manage' }),
-      item('apiTokens', '/api-tokens', { capability: 'credential:manage' }),
       item('rbac', '/rbac', { capability: 'system:admin' }),
       item('members', '/members'),
       item('audit', '/audit'),
       item('billing', '/billing'),
+      item('usage', '/usage'),
       item('security', '/settings/security'),
     ],
   },

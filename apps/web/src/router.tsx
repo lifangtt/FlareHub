@@ -207,12 +207,6 @@ const r2 = createRoute({
   validateSearch: resourceSearch,
   component: lazyRouteComponent(() => import('./pages/r2'), 'R2Page'),
 });
-const queues = createRoute({
-  getParentRoute: () => authLayout,
-  path: '/queues',
-  validateSearch: resourceSearch,
-  component: lazyRouteComponent(() => import('./pages/queues'), 'QueuesPage'),
-});
 const lists = createRoute({
   getParentRoute: () => authLayout,
   path: '/lists',
@@ -267,17 +261,16 @@ const billing = createRoute({
   validateSearch: resourceSearch,
   component: lazyRouteComponent(() => import('./pages/billing'), 'BillingPage'),
 });
+const usage = createRoute({
+  getParentRoute: () => authLayout,
+  path: '/usage',
+  component: lazyRouteComponent(() => import('./pages/usage'), 'UsagePage'),
+});
 const members = createRoute({
   getParentRoute: () => authLayout,
   path: '/members',
   validateSearch: resourceSearch,
   component: lazyRouteComponent(() => import('./pages/members'), 'MembersPage'),
-});
-const apiTokens = createRoute({
-  getParentRoute: () => authLayout,
-  path: '/api-tokens',
-  validateSearch: resourceSearch,
-  component: lazyRouteComponent(() => import('./pages/api-tokens'), 'ApiTokensPage'),
 });
 const tunnels = createRoute({
   getParentRoute: () => authLayout,
@@ -332,7 +325,7 @@ const legacy = ([
 const routeTree = root.addChildren([
   setup, login, authLayout.addChildren([
     zones, credentials, rbac, audit, security, zoneWorkbench, reverseSearch, blueprints, openapi, mcp, approvalLink,
-    notifications, workers, pagesProjects, kv, d1, r2, queues, tunnels, emailRouting, lists, bulkRedirects, accountWaf, webAnalytics, apiTokens, members, billing, turnstile, registrar, alerts, jobs, legacyDev, legacyNetwork, drift, ...legacy,
+    notifications, workers, pagesProjects, kv, d1, r2, tunnels, emailRouting, lists, bulkRedirects, accountWaf, webAnalytics, members, billing, usage, turnstile, registrar, alerts, jobs, legacyDev, legacyNetwork, drift, ...legacy,
   ]),
 ]);
 
